@@ -57,3 +57,12 @@ Work in pairs. Use **Copilot Chat in agent mode** (VS Code, IntelliJ or Xcode) o
    - Did it notice the open question about complaints after 17:00?
 
 Bring your plan to Part 2, where we build it test-first.
+
+## Lab: Part 2, build test-first and review
+
+Work in pairs, on `main`. The approved plan from Part 1 is in `work/demotel-complaints/dev/US-001-plan.md`.
+
+1. **Build three steps test-first.** Ask: *"Use the dev-implement-tdd workflow for US-001. Only plan tests T11, T1, T2 and T3, in that order. Show me each test failing before you write the code."* Check that every failure is an assertion, for the right reason, and that no test was changed to make it pass.
+2. **Pin the legacy SLA code.** Ask: *"Use the dev-unit-tests workflow to pin what SlaCalculator and WorkingCalendar do today. No production code changes."* Then break `WorkingCalendar` on purpose (treat Friday as a working day) and check that the new tests go red. Undo it.
+3. **Review a pull request.** `git checkout feature/US-001-log-complaint`. It compiles and all its tests pass. First review it yourself for 10 minutes and write down what you find. Then ask: *"Use the dev-code-review workflow on git diff main...HEAD."*
+4. **Beat the AI.** What did you find that it missed? What did it find that you missed? Which of its findings did it verify by running code, and which only by reading it?
